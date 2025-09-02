@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surplus Post</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Post Food Surplus</h1>
+
+        <section id="photo-step" class="active">
+            <p>Take a clear picture of the food you wish to donate. Our AI will do the rest!</p>
+            <input type="file" id="photo-upload" accept="image/*" capture="environment">
+            <button id="next-button-1" disabled>Next</button>
+        </section>
+
+        <section id="details-step" class="hidden">
+            <p>Review the details and add a few more things.</p>
+            <div id="image-preview-container">
+                <img id="image-preview" alt="Preview of uploaded food" class="hidden">
+            </div>
+            <form id="surplus-form">
+                <label for="food-type">Food Type:</label>
+                <input type="text" id="food-type" readonly>
+
+                <label for="quantity">Quantity:</label>
+                <input type="text" id="quantity" readonly>
+
+                <label for="expiry">Expiry Date:</label>
+                <input type="date" id="expiry" required>
+
+                <label for="pickup-window">Pickup Window:</label>
+                <input type="text" id="pickup-window" placeholder="e.g., 10 AM - 12 PM" required>
+
+                <button type="submit">Submit Donation</button>
+            </form>
+        </section>
+
+        <section id="confirmation-step" class="hidden">
+            <p>Your donation has been posted! A nearby food bank will be notified shortly.</p>
+            <p>Thank you for helping us reduce food waste! 😊</p>
+        </section>
+
+        <div id="loading-spinner" class="hidden">Loading...</div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
